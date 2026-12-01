@@ -46,7 +46,7 @@ def perform_pca(Z):
     # 3. share of the variance explained by PC1 and PC2 (2 values)
     variance_ratio = pca.explained_variance_ratio_
     
-    # 4. loadings: weight of every feature in PC1 and PC2 (2 x number of features)
+    # 4. loadings: weight of every feature in PC1 and PC2 (number of features x 2)
     loadings = pca.components_.T
 
     return scores, variance_ratio, loadings
