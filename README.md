@@ -72,6 +72,7 @@ Click *Process dataset*, choose the descriptors, K and the view. Defaults: area,
 
 - AI usage:
     - GUI implementation (`gui.py` file),
+    - explanations and code review for logic behind PCA and two new texture descriptors; the code was written by me,
     - functions reused from previous tasks that were written with the help of an LLM are marked in the code.
 
 - Observations:
