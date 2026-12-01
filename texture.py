@@ -41,6 +41,14 @@ def texture_descriptors(image_rgb, mask, levels=8):
     contrast = np.sum(P * (I - J) ** 2)
     homogeneity = np.sum(P / (1 + (I - J) ** 2))
 
-    return {"contrast": float(contrast), "homogeneity": float(homogeneity)}
-
+    # new ones for task 8
+    energy = np.sqrt(np.sum(P ** 2))
     
+    miu_i = np.sum(I * P)
+    miu_j = np.sum(J * P)
+    sigma_i = np.sqrt(np.sum((I - miu_i) ** 2 * P))
+    sigma_j = np.sqrt(np.sum((J - miu_j) ** 2 * P))
+    numerator = np.sum((I - miu_i) * (J - miu_j) * P)
+    correlation = numerator / (sigma_i * sigma_j) if sigma_i > 0 and sigma_j > 0 else 0
+
+    return {"contrast": float(contrast), "homogeneity": float(homogeneity), "energy": float(energy), "correlation": float(correlation)}
